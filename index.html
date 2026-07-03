@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew & Bloom — A Scandinavian Coffee House</title>
+<meta name="description" content="Brew & Bloom is a warm, minimal Scandinavian café serving slow-roasted single-origin coffee, seasonal brunch, and a home for lingering mornings.">
+<meta name="theme-color" content="#F8F5F2">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Brew & Bloom — A Scandinavian Coffee House">
+<meta property="og:description" content="Slow mornings, honest coffee, a table for everyone.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-mark" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 24H44C46 24 47 25.5 47 27.5C47 35 41 41 33 41H25C17 41 11 35 11 27.5C11 25.5 12 24 14 24Z" stroke="#3B2A24" stroke-width="2"/>
+      <path d="M47 27H51C53.2 27 55 28.8 55 31C55 33.2 53.2 35 51 35H47" stroke="#3B2A24" stroke-width="2"/>
+      <path d="M20 24C19 19 22 17 21 13" stroke="#C97C5D" stroke-width="2" stroke-linecap="round" class="steam s1"/>
+      <path d="M28 24C27 19 30 17 29 13" stroke="#C97C5D" stroke-width="2" stroke-linecap="round" class="steam s2"/>
+      <path d="M36 24C35 19 38 17 37 13" stroke="#C97C5D" stroke-width="2" stroke-linecap="round" class="steam s3"/>
+      <path d="M11 46H47" stroke="#7A9E7E" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p class="loader-word">Brew &amp; Bloom</p>
+    <div class="loader-bar"><span id="loaderProgress"></span></div>
+  </div>
+</div>
+
+<!-- ================= CURSOR ================= -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#hero" class="logo" data-cursor="text">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 11H21C22 11 22.7 11.8 22.7 12.9C22.7 17.4 19.4 21 15.2 21H11.8C7.6 21 4.3 17.4 4.3 12.9C4.3 11.8 5 11 6 11Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M22.7 12.7H24.7C25.9 12.7 26.9 13.7 26.9 15C26.9 16.3 25.9 17.3 24.7 17.3H22.7" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </span>
+      Brew &amp; Bloom
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#drinks">Menu</a></li>
+        <li><a href="#journey">Bean Journey</a></li>
+        <li><a href="#baristas">Baristas</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Visit</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#contact" class="btn btn-primary btn-sm" data-cursor="hover">
+        <span>Reserve a Table</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#drinks">Menu</a></li>
+    <li><a href="#journey">Bean Journey</a></li>
+    <li><a href="#baristas">Baristas</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Visit</a></li>
+  </ul>
+  <a href="#contact" class="btn btn-primary">Reserve a Table</a>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=80" alt="Sunlit corner of Brew & Bloom café with wooden tables and hanging plants" id="heroImg" loading="eager">
+    <div class="hero-gradient"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow reveal-up">Odenplan, Stockholm — Est. 2016</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="word">Where</span> <span class="word">Mornings</span></span>
+      <span class="line"><span class="word word-em">Bloom</span> <span class="word">Slowly</span></span>
+    </h1>
+    <p class="hero-sub reveal-up">Honest single-origin coffee, warm light, and a table that's always got room for one more.</p>
+    <div class="hero-actions reveal-up">
+      <a href="#contact" class="btn btn-primary" data-cursor="hover"><span>Reserve a Table</span></a>
+      <a href="#drinks" class="btn btn-ghost" data-cursor="hover"><span>Explore the Menu</span></a>
+    </div>
+  </div>
+
+  <div class="hero-steam" aria-hidden="true">
+    <svg width="40" height="120" viewBox="0 0 40 120" fill="none">
+      <path class="steam-path s1" d="M20 110C10 95 30 85 20 70C10 55 30 45 20 30" stroke="#F8F5F2" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <a href="#about" class="scroll-indicator" data-cursor="hover" aria-label="Scroll to About section">
+    <span class="scroll-indicator-line"></span>
+    <span>Scroll</span>
+  </a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-media">
+      <div class="about-img-wrap reveal-scale">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="Barista pouring latte art in a bright ceramic cup" loading="lazy">
+      </div>
+      <div class="about-img-small reveal-scale" data-parallax="0.15">
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=500&q=80" alt="Bowl of fresh coffee cherries" loading="lazy">
+      </div>
+      <div class="about-badge reveal-scale">
+        <span class="about-badge-num">9</span>
+        <span class="about-badge-text">Years of<br>Slow Mornings</span>
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <p class="eyebrow reveal-up">Our Story</p>
+      <h2 class="reveal-up">A small room built<br>for lingering.</h2>
+      <p class="body-lg reveal-up">Brew &amp; Bloom started as a single roasting drum in a rented garage and a stubborn belief that coffee tastes better when nobody's rushing you. Nine years on, we're still pouring the same way — unhurried, attentive, and a little bit obsessed with light-filled rooms.</p>
+      <p class="reveal-up">Every cup is roasted in small batches four minutes from where you're sitting. Every pastry is baked before sunrise. Every plant on our shelves is one we've actually kept alive.</p>
+
+      <div class="pillars">
+        <div class="pillar reveal-up">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M13 8V13L16.5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Slow Mornings</h3>
+          <p>No table-turning, no clock-watching. Stay for one cup or four.</p>
+        </div>
+        <div class="pillar reveal-up">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 4C13 4 6 9 6 15.5C6 19.6 9.1 22.5 13 22.5C16.9 22.5 20 19.6 20 15.5C20 9 13 4 13 4Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <h3>Ethically Sourced</h3>
+          <p>Direct-trade beans from six growing regions, paid above market.</p>
+        </div>
+        <div class="pillar reveal-up">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 20C4 20 6 12 13 12C20 12 22 20 22 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <h3>Community Table</h3>
+          <p>One long oak table, always open, always full of strangers becoming regulars.</p>
+        </div>
+      </div>
+
+      <div class="counters">
+        <div class="counter">
+          <span class="counter-num" data-count="9">0</span>
+          <span class="counter-label">Years Roasting</span>
+        </div>
+        <div class="counter">
+          <span class="counter-num" data-count="6">0</span>
+          <span class="counter-label">Origin Countries</span>
+        </div>
+        <div class="counter">
+          <span class="counter-num" data-count="480">0</span>
+          <span class="counter-label">Cups Poured Daily</span>
+        </div>
+        <div class="counter">
+          <span class="counter-num" data-count="97">0</span>
+          <span class="counter-label">% Compostable Waste</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED DRINKS ================= -->
+<section class="drinks" id="drinks">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal-up">Featured Drinks</p>
+      <h2 class="reveal-up">Cups worth<br>slowing down for.</h2>
+      <p class="body-lg reveal-up">A rotating line-up built around what's in season and what's brewing well this week.</p>
+    </div>
+
+    <div class="drink-grid">
+      <article class="drink-card reveal-up" data-cursor="hover">
+        <div class="drink-img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80" alt="Signature honey oat latte with layered foam" loading="lazy"></div>
+        <div class="drink-info">
+          <div class="drink-top"><h3>Honey Oat Bloom</h3><span class="drink-price">$5.50</span></div>
+          <p>Double espresso, steamed oat milk, wildflower honey, cinnamon dust.</p>
+          <span class="drink-tag">Signature</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal-up" data-cursor="hover">
+        <div class="drink-img"><img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=700&q=80" alt="Ceremonial grade matcha cloud latte" loading="lazy"></div>
+        <div class="drink-info">
+          <div class="drink-top"><h3>Matcha Cloud</h3><span class="drink-price">$6.00</span></div>
+          <p>Ceremonial-grade matcha whisked with jasmine milk foam, served over ice.</p>
+          <span class="drink-tag">Vegan</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal-up" data-cursor="hover">
+        <div class="drink-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Slow-steeped cold brew coffee in a glass" loading="lazy"></div>
+        <div class="drink-info">
+          <div class="drink-top"><h3>18-Hour Cold Brew</h3><span class="drink-price">$5.00</span></div>
+          <p>Ethiopian Yirgacheffe, steeped low and slow for eighteen hours.</p>
+          <span class="drink-tag">Cold</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal-up" data-cursor="hover">
+        <div class="drink-img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80" alt="Seasonal spiced pear latte with foam art" loading="lazy"></div>
+        <div class="drink-info">
+          <div class="drink-top"><h3>Spiced Pear Bloom</h3><span class="drink-price">$6.25</span></div>
+          <p>Our winter seasonal — brown butter pear syrup, cardamom, espresso.</p>
+          <span class="drink-tag">Seasonal</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal-up" data-cursor="hover">
+        <div class="drink-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt="Pour-over filter coffee dripping into a carafe" loading="lazy"></div>
+        <div class="drink-info">
+          <div class="drink-top"><h3>Pour-Over Flight</h3><span class="drink-price">$7.00</span></div>
+          <p>Three single-origin pours, tasted side by side with notes from the roaster.</p>
+          <span class="drink-tag">Tasting</span>
+        </div>
+      </article>
+
+      <article class="drink-card reveal-up" data-cursor="hover">
+        <div class="drink-img"><img src="https://images.unsplash.com/photo-1578374173705-969915fb2dda?auto=format&fit=crop&w=700&q=80" alt="Rich hot chocolate with cocoa dusting" loading="lazy"></div>
+        <div class="drink-info">
+          <div class="drink-top"><h3>Sage &amp; Cacao</h3><span class="drink-price">$5.75</span></div>
+          <p>Dark cacao steamed with milk, a whisper of sage, flaky sea salt.</p>
+          <span class="drink-tag">No Coffee</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BREAKFAST & BRUNCH ================= -->
+<section class="menu-section" id="menu">
+  <div class="container menu-grid">
+    <div class="menu-intro">
+      <p class="eyebrow reveal-up">Breakfast &amp; Brunch</p>
+      <h2 class="reveal-up">Simple plates,<br>done properly.</h2>
+      <p class="body-lg reveal-up">Served daily from 8am until the pastry case runs dry — usually around two.</p>
+      <div class="menu-img reveal-scale">
+        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80" alt="Rustic brunch spread with sourdough toast and eggs" loading="lazy">
+      </div>
+    </div>
+
+    <div class="menu-lists">
+      <div class="menu-list reveal-up">
+        <h3>Morning Plates</h3>
+        <ul>
+          <li><span>Whipped Ricotta Toast</span><span class="dots"></span><span>$9</span></li>
+          <li><span>Baked Eggs &amp; Sage Butter</span><span class="dots"></span><span>$12</span></li>
+          <li><span>Smoked Salmon Rye</span><span class="dots"></span><span>$14</span></li>
+          <li><span>Cardamom Porridge Bowl</span><span class="dots"></span><span>$8</span></li>
+          <li><span>Wild Mushroom Toast</span><span class="dots"></span><span>$11</span></li>
+        </ul>
+      </div>
+      <div class="menu-list reveal-up">
+        <h3>Bakery, Fresh Daily</h3>
+        <ul>
+          <li><span>Cardamom Bun</span><span class="dots"></span><span>$4.5</span></li>
+          <li><span>Sourdough Cinnamon Roll</span><span class="dots"></span><span>$5</span></li>
+          <li><span>Rye Sourdough Loaf</span><span class="dots"></span><span>$7</span></li>
+          <li><span>Almond Croissant</span><span class="dots"></span><span>$5.5</span></li>
+          <li><span>Rhubarb Galette</span><span class="dots"></span><span>$6</span></li>
+        </ul>
+      </div>
+      <div class="menu-list reveal-up">
+        <h3>Weekend Brunch</h3>
+        <ul>
+          <li><span>Swedish Pancake Stack</span><span class="dots"></span><span>$13</span></li>
+          <li><span>Poached Egg &amp; Greens</span><span class="dots"></span><span>$13</span></li>
+          <li><span>Brown Butter Waffle</span><span class="dots"></span><span>$12</span></li>
+          <li><span>Herring &amp; Rye Plate</span><span class="dots"></span><span>$15</span></li>
+        </ul>
+      </div>
+      <div class="menu-list reveal-up">
+        <h3>Little Extras</h3>
+        <ul>
+          <li><span>Cultured Butter &amp; Jam</span><span class="dots"></span><span>$3</span></li>
+          <li><span>House Granola &amp; Yoghurt</span><span class="dots"></span><span>$6</span></li>
+          <li><span>Seasonal Fruit Bowl</span><span class="dots"></span><span>$5</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COFFEE BEAN JOURNEY ================= -->
+<section class="journey" id="journey">
+  <div class="container">
+    <div class="section-head light">
+      <p class="eyebrow reveal-up">The Bean's Journey</p>
+      <h2 class="reveal-up">From red cherry<br>to warm cup.</h2>
+      <p class="body-lg reveal-up">Drag or scroll through the four-month path every batch takes before it reaches your table.</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-track" id="timelineTrack">
+        <div class="timeline-line" aria-hidden="true"><span id="timelineFill"></span></div>
+
+        <div class="timeline-stop" data-stop="1">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-index">Month 1</span>
+            <h3>Harvested</h3>
+            <p>Ripe cherries hand-picked at 1,900m in the Sidamo highlands of Ethiopia.</p>
+            <span class="timeline-place">Sidamo, Ethiopia</span>
+          </div>
+        </div>
+
+        <div class="timeline-stop" data-stop="2">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-index">Month 2</span>
+            <h3>Washed &amp; Dried</h3>
+            <p>Fermented in raised beds, sun-dried for eleven days to lock in bright acidity.</p>
+            <span class="timeline-place">Washing Station, Yirgacheffe</span>
+          </div>
+        </div>
+
+        <div class="timeline-stop" data-stop="3">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-index">Month 3</span>
+            <h3>Shipped &amp; Rested</h3>
+            <p>Green beans cross the Baltic by sea, then rest three weeks in our cool store.</p>
+            <span class="timeline-place">Port of Gothenburg</span>
+          </div>
+        </div>
+
+        <div class="timeline-stop" data-stop="4">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-index">Month 4</span>
+            <h3>Roasted in Small Batches</h3>
+            <p>12kg drops on our drum roaster, four minutes from your table.</p>
+            <span class="timeline-place">Brew &amp; Bloom Roastery</span>
+          </div>
+        </div>
+
+        <div class="timeline-stop" data-stop="5">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-index">Day of</span>
+            <h3>Poured for You</h3>
+            <p>Ground to order, brewed within seven days of roasting for peak flavor.</p>
+            <span class="timeline-place">Your Table</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEET THE BARISTAS ================= -->
+<section class="baristas" id="baristas">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal-up">The People Behind the Counter</p>
+      <h2 class="reveal-up">Meet the Baristas</h2>
+    </div>
+
+    <div class="barista-grid">
+      <div class="barista-card reveal-up" data-cursor="hover">
+        <div class="barista-img"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=500&q=80" alt="Portrait of Elin, head roaster at Brew & Bloom" loading="lazy"></div>
+        <h3>Elin Karlsson</h3>
+        <span class="barista-role">Head Roaster</span>
+        <p>"I still get nervous before every first crack. Nine years in, that's a good sign."</p>
+      </div>
+      <div class="barista-card reveal-up" data-cursor="hover">
+        <div class="barista-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" alt="Portrait of Noah, latte art specialist" loading="lazy"></div>
+        <h3>Noah Bergström</h3>
+        <span class="barista-role">Latte Art Lead</span>
+        <p>"A rosetta should look effortless. It never is."</p>
+      </div>
+      <div class="barista-card reveal-up" data-cursor="hover">
+        <div class="barista-img"><img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?auto=format&fit=crop&w=500&q=80" alt="Portrait of Maya, front of house manager" loading="lazy"></div>
+        <h3>Maya Lindqvist</h3>
+        <span class="barista-role">Front of House</span>
+        <p>"I know most regulars' orders before they sit down. That's the whole job, really."</p>
+      </div>
+      <div class="barista-card reveal-up" data-cursor="hover">
+        <div class="barista-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Portrait of Oskar, pastry chef" loading="lazy"></div>
+        <h3>Oskar Nyström</h3>
+        <span class="barista-role">Pastry Chef</span>
+        <p>"Cardamom buns wait for no one. I'm up at 4:30."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal-up">A Look Inside</p>
+      <h2 class="reveal-up">Cozy Gallery</h2>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    <figure class="gallery-item reveal-scale g-tall" data-cursor="view">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80" alt="Warm café interior with wooden beams" loading="lazy">
+      <figcaption>Morning light, west window</figcaption>
+    </figure>
+    <figure class="gallery-item reveal-scale" data-cursor="view">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" alt="Close up of latte art rosetta" loading="lazy">
+      <figcaption>Rosetta, table six</figcaption>
+    </figure>
+    <figure class="gallery-item reveal-scale" data-cursor="view">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=700&q=80" alt="Fresh pastries in a glass display case" loading="lazy">
+      <figcaption>The pastry case at 8am</figcaption>
+    </figure>
+    <figure class="gallery-item reveal-scale g-tall" data-cursor="view">
+      <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=700&q=80" alt="Person reading a book beside a coffee cup" loading="lazy">
+      <figcaption>A regular's Sunday</figcaption>
+    </figure>
+    <figure class="gallery-item reveal-scale" data-cursor="view">
+      <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&q=80" alt="Hanging plants above a café counter" loading="lazy">
+      <figcaption>The green wall</figcaption>
+    </figure>
+    <figure class="gallery-item reveal-scale" data-cursor="view">
+      <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=700&q=80&sat=-20" alt="Coffee roastery drum in action" loading="lazy">
+      <figcaption>Batch 214, roasting</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal-up">Kind Words</p>
+      <h2 class="reveal-up">From our regulars</h2>
+    </div>
+
+    <div class="review-track" id="reviewTrack">
+      <div class="review-slide active">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"I came in for a coffee to go and stayed three hours. Nobody blinked. That's the whole magic trick."</p>
+        <span class="review-name">— Freja L., weekday regular</span>
+      </div>
+      <div class="review-slide">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"The cold brew flight taught me more about coffee than five years of buying beans blind."</p>
+        <span class="review-name">— Marcus T., first-time visitor</span>
+      </div>
+      <div class="review-slide">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Best cardamom bun outside my grandmother's kitchen. I've told everyone I know."</p>
+        <span class="review-name">— Ingrid S., neighbor</span>
+      </div>
+      <div class="review-slide">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Working from the corner table on Tuesdays is now a load-bearing part of my week."</p>
+        <span class="review-name">— Daniel K., remote worker</span>
+      </div>
+    </div>
+
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="events" id="events">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal-up">On the Calendar</p>
+      <h2 class="reveal-up">Events &amp; Workshops</h2>
+    </div>
+
+    <div class="event-grid">
+      <article class="event-card reveal-up">
+        <div class="event-date"><span>18</span>JUL</div>
+        <div class="event-body">
+          <h3>Live Acoustic Evenings</h3>
+          <p>Local singer-songwriters take the corner stage. Doors open 6:30, first pour's on us.</p>
+          <span class="event-time">Every third Friday · 7:00 PM</span>
+        </div>
+      </article>
+      <article class="event-card reveal-up">
+        <div class="event-date"><span>25</span>JUL</div>
+        <div class="event-body">
+          <h3>Latte Art Workshop</h3>
+          <p>Hearts, rosettas, and tulips — small group, unlimited practice milk.</p>
+          <span class="event-time">Saturdays · 10:00 AM</span>
+        </div>
+      </article>
+      <article class="event-card reveal-up">
+        <div class="event-date"><span>2</span>AUG</div>
+        <div class="event-body">
+          <h3>Coffee Cupping &amp; Tasting</h3>
+          <p>Taste this season's three new origins side by side with our head roaster.</p>
+          <span class="event-time">First Sunday monthly · 11:00 AM</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTAGRAM FEED ================= -->
+<section class="instagram" id="instagram">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal-up">Follow Along</p>
+      <h2 class="reveal-up">@brewandbloom.cafe</h2>
+    </div>
+  </div>
+  <div class="insta-grid">
+    <a class="insta-item reveal-scale" href="#" data-cursor="hover"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=70" alt="Instagram post: café corner" loading="lazy"></a>
+    <a class="insta-item reveal-scale" href="#" data-cursor="hover"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=70" alt="Instagram post: latte" loading="lazy"></a>
+    <a class="insta-item reveal-scale" href="#" data-cursor="hover"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=70" alt="Instagram post: cold brew" loading="lazy"></a>
+    <a class="insta-item reveal-scale" href="#" data-cursor="hover"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=400&q=70" alt="Instagram post: brunch plate" loading="lazy"></a>
+    <a class="insta-item reveal-scale" href="#" data-cursor="hover"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=400&q=70" alt="Instagram post: pastries" loading="lazy"></a>
+    <a class="insta-item reveal-scale" href="#" data-cursor="hover"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=70" alt="Instagram post: latte art" loading="lazy"></a>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="newsletter" id="newsletter">
+  <div class="container newsletter-inner">
+    <div class="newsletter-copy">
+      <p class="eyebrow reveal-up">Stay in the Loop</p>
+      <h2 class="reveal-up">Get first pour<br>on seasonal drops.</h2>
+      <p class="body-lg reveal-up">One email a month. New origins, workshop dates, and the odd free-pastry coupon.</p>
+    </div>
+    <form class="newsletter-form reveal-up" id="newsletterForm" novalidate>
+      <div class="field">
+        <input type="email" id="newsletterEmail" placeholder=" " required autocomplete="email">
+        <label for="newsletterEmail">Your email address</label>
+      </div>
+      <button type="submit" class="btn btn-primary" data-cursor="hover"><span>Subscribe</span></button>
+      <p class="form-note" id="newsletterNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <p class="eyebrow reveal-up">Come Say Hello</p>
+      <h2 class="reveal-up">Visit Brew &amp; Bloom</h2>
+
+      <ul class="info-list reveal-up">
+        <li>
+          <span class="info-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 16 12.5 16 8C16 4.7 13.3 2 10 2C6.7 2 4 4.7 4 8C4 12.5 10 18 10 18Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2.3" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <div><strong>Address</strong><p>Sveavägen 41, 113 59 Stockholm</p></div>
+        </li>
+        <li>
+          <span class="info-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5V10L13 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <div><strong>Hours</strong><p>Mon–Fri 7:30–18:00 · Sat–Sun 8:30–17:00</p></div>
+        </li>
+        <li>
+          <span class="info-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5C3 4 4 3 5 3H7L9 8L7 9.5C7.8 11.5 8.5 12.2 10.5 13L12 11L17 13C17 14 16 17 15 17C8 17 3 12 3 5Z" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <div><strong>Phone</strong><p>+46 8 123 456</p></div>
+        </li>
+      </ul>
+
+      <div class="contact-map reveal-scale" role="img" aria-label="Stylized map showing Brew & Bloom's location near Odenplan, Stockholm">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" class="map-svg">
+          <rect width="400" height="220" fill="#E9DCCF"/>
+          <path d="M0 60 H400 M0 120 H400 M0 170 H400" stroke="#C9B79E" stroke-width="1"/>
+          <path d="M80 0 V220 M220 0 V220 M320 0 V220" stroke="#C9B79E" stroke-width="1"/>
+          <circle cx="200" cy="110" r="9" fill="#C97C5D"/>
+          <circle cx="200" cy="110" r="16" fill="#C97C5D" opacity="0.25"/>
+          <text x="200" y="145" text-anchor="middle" font-family="Inter" font-size="12" fill="#3B2A24">Brew &amp; Bloom</text>
+        </svg>
+      </div>
+    </div>
+
+    <form class="contact-form reveal-up" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <input type="text" id="cName" placeholder=" " required>
+          <label for="cName">Full name</label>
+        </div>
+        <div class="field">
+          <input type="email" id="cEmail" placeholder=" " required>
+          <label for="cEmail">Email address</label>
+        </div>
+      </div>
+      <div class="field">
+        <input type="text" id="cSubject" placeholder=" ">
+        <label for="cSubject">Subject</label>
+      </div>
+      <div class="field">
+        <textarea id="cMessage" rows="4" placeholder=" " required></textarea>
+        <label for="cMessage">Your message</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" data-cursor="hover"><span>Send Message</span></button>
+      <p class="form-note" id="contactNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none"><path d="M6 11H21C22 11 22.7 11.8 22.7 12.9C22.7 17.4 19.4 21 15.2 21H11.8C7.6 21 4.3 17.4 4.3 12.9C4.3 11.8 5 11 6 11Z" stroke="currentColor" stroke-width="1.6"/><path d="M22.7 12.7H24.7C25.9 12.7 26.9 13.7 26.9 15C26.9 16.3 25.9 17.3 24.7 17.3H22.7" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        Brew &amp; Bloom
+      </a>
+      <p>A small Scandinavian coffee house for slow mornings and honest cups. Come sit with us.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram" data-cursor="hover"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="1.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="3.4" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="5" r="0.9" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook" data-cursor="hover"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.5 2.5H10C8.6 2.5 7.5 3.6 7.5 5V7.5H5.5V10H7.5V16H10V10H12L12.5 7.5H10V5.3C10 4.9 10.4 4.5 10.8 4.5H12.5V2.5H11.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></a>
+        <a href="#" aria-label="Pinterest" data-cursor="hover"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 15C7.5 12 8 10 8 8.7C8 6.9 9 5.8 10.3 5.8C11.4 5.8 12 6.6 12 7.7C12 8.9 11.2 10.6 10.8 11.7C10.5 12.6 11.1 13.4 12 13.4C13.7 13.4 14.9 11.4 14.9 8.9C14.9 6.9 13.5 5.4 11 5.4" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#drinks">Menu</a></li>
+        <li><a href="#journey">Bean Journey</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Visit">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Hours &amp; Location</a></li>
+        <li><a href="#contact">Reserve a Table</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Seasonal drinks, workshop dates, once a month.</p>
+      <a href="#newsletter" class="btn btn-outline btn-sm" data-cursor="hover"><span>Subscribe</span></a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> Brew &amp; Bloom Coffee House. All rights reserved.</p>
+    <p>Handcrafted with warmth in Stockholm.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
